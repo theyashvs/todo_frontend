@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monochrome Task System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css"> 
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 sm:p-8 bg-black">
+
+    <div class="container shadow-none rounded-none p-6 sm:p-8 w-full mt-10" 
+         style="background-color: #080808; border: 1px solid #333333;">
+        
+        <div id="login-view" class="text-center py-10 transition-opacity duration-300">
+            <h2 class="text-3xl font-extrabold text-white mb-6 tracking-widest">ACCESS TERMINAL</h2>
+            <p class="text-sm text-gray-400 mb-6">Sign in or register to manage your tasks.</p>
+            
+            <div class="space-y-4 max-w-sm mx-auto">
+                <input type="email" id="email-input" placeholder="EMAIL"
+                       class="w-full p-3 border border-gray-700 rounded-none focus:ring-0 focus:border-white transition shadow-sm bg-black text-white">
+                <input type="password" id="password-input" placeholder="PASSWORD"
+                       class="w-full p-3 border border-gray-700 rounded-none focus:ring-0 focus:border-white transition shadow-sm bg-black text-white">
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 mt-6 justify-center max-w-sm mx-auto">
+                <button id="register-btn"
+                        class="flex-1 bg-white hover:bg-gray-200 text-black font-semibold py-3 px-4 rounded-none shadow-none transition duration-200">
+                    REGISTER
+                </button>
+                <button id="signin-btn"
+                        class="flex-1 bg-gray-900 hover:bg-gray-800 text-white border border-white font-semibold py-3 px-4 rounded-none shadow-none transition duration-200">
+                    SIGN IN
+                </button>
+            </div>
+            <p id="auth-status-message" class="mt-4 text-sm text-red-500 h-6"></p>
+        </div>
+
+        <div id="app-view" class="hidden transition-opacity duration-300">
+            <div class="flex justify-between items-center mb-6">
+                <h1 class="text-3xl font-bold text-white tracking-wider">TASK LOG</h1>
+                <div class="flex items-center gap-3">
+                    <span id="user-email-display" class="text-xs text-gray-400 bg-gray-900 p-2 border border-gray-700 rounded-none truncate max-w-xs" title="Logged In User Email"></span>
+                    <button id="logout-btn" class="text-sm text-red-500 hover:text-white font-medium p-2 border border-red-500 transition">
+                        LOGOUT
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex gap-2 mb-4 flex-wrap"> 
+                <input type="text" id="task-input" placeholder="ENTER NEW TASK"
+                       class="flex-grow p-4 border border-gray-700 rounded-none focus:ring-0 focus:border-white transition duration-150 shadow-sm bg-black text-white">
+                
+                <input type="datetime-local" id="due-date-input" 
+                       class="p-4 border border-gray-700 rounded-none focus:ring-0 focus:border-white transition shadow-sm bg-black text-white w-full sm:w-auto">
+
+                <button id="add-task-btn"
+                        class="bg-white hover:bg-gray-200 text-black font-semibold py-3 px-6 rounded-none shadow-none transition duration-200 w-full sm:w-auto">
+                    ADD
+                </button>
+            </div>
+            
+            <div class="flex justify-start gap-2 mb-6">
+                <button id="filter-all-btn" data-filter="all" class="filter-btn active-filter-btn text-white border border-white bg-black py-1 px-3 text-xs rounded-none">ALL</button>
+                <button id="filter-pending-btn" data-filter="pending" class="filter-btn text-gray-500 border border-gray-500 py-1 px-3 text-xs rounded-none hover:bg-gray-900">PENDING</button>
+                <button id="filter-finished-btn" data-filter="finished" class="filter-btn text-gray-500 border border-gray-500 py-1 px-3 text-xs rounded-none hover:bg-gray-900">FINISHED</button>
+            </div>
+
+            <div id="todo-list-container" class="space-y-3 pr-2">
+                <div id="no-tasks-message" class="text-center py-8 text-gray-500 hidden">
+                    SYSTEM CLEAR. NO TASKS.
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="./client.js"></script> 
+</body>
+</html>

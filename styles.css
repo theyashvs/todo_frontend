@@ -1,0 +1,188 @@
+/* ------------------------------------
+    GLOBAL STYLES & TYPOGRAPHY
+------------------------------------ */
+body {
+    /* Set the background to true black for maximum contrast */
+    background-color: #000000; 
+    min-height: 100vh;
+}
+
+/* Apply the pixelated font globally */
+* {
+    font-family: 'Press Start 2P', monospace;
+    /* bumped base font for readability */
+    font-size: 14px; 
+    color: #CCCCCC; 
+}
+
+/* Main text elements must be explicitly high contrast */
+h1, h2 {
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+.text-3xl { 
+    font-size: 22px;
+}
+.text-lg { 
+    font-size: 16px;
+}
+
+.container {
+    max-width: 650px;
+}
+
+
+/* ------------------------------------
+    FORM & INPUT STYLES
+------------------------------------ */
+
+input[type="email"],
+input[type="password"],
+input[type="text"] {
+    /* Industrial, high-contrast inputs */
+    background-color: #000000 !important;
+    /* NEW: Use bright white for input text inside black box */
+    color: #FFFFFF !important; 
+    border: 1px solid #444444 !important;
+    border-radius: 0 !important;
+    padding: 16px !important;
+}
+
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="text"]:focus {
+    outline: none;
+    border-color: #00CC00 !important; /* Digital Green Focus */
+    box-shadow: 0 0 0 1px #00CC00 !important; 
+}
+
+/* ------------------------------------
+    TASK LIST STYLES
+------------------------------------ */
+
+#todo-list-container {
+    max-height: 50vh;
+    overflow-y: auto;
+    padding-right: 8px; 
+}
+
+.flex.items-center.justify-between.p-4 {
+    background-color: #080808 !important; /* Task row background */
+    border: 1px dashed #333333;
+    transition: all 0.1s;
+}
+
+/* NEW: High contrast for task text */
+.text-gray-800 {
+    color: #FFFFFF !important;
+}
+
+/* Completed task text */
+.line-through {
+    /* NEW: Darker gray for completed items to make it visually recede */
+    color: #444444 !important; 
+    text-decoration-color: #FF0000;
+}
+
+.task-checkbox {
+    color: #00CC00 !important;
+    border-color: #00CC00 !important;
+    background-color: transparent !important;
+    border-radius: 0 !important;
+    transform: scale(1.35);
+    margin: 0;
+}
+.task-checkbox:checked {
+    background-color: #00CC00 !important;
+    color: #000000 !important;
+}
+
+.delete-btn {
+    color: #FF0000 !important;
+    padding: 6px !important;
+}
+.delete-btn:hover {
+    color: #FFAA00 !important;
+    background-color: transparent !important;
+}
+.delete-btn svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+
+/* ------------------------------------
+    BUTTON STYLES
+------------------------------------ */
+
+button {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.bg-green-500, .bg-green-400 {
+    color: #000000 !important; /* Black text on bright green */
+}
+
+#logout-btn {
+    background-color: #000000 !important;
+    border: 1px solid #FF0000 !important;
+    color: #FF0000 !important;
+}
+#logout-btn:hover {
+    background-color: #FF0000 !important;
+    color: #000000 !important;
+}
+
+/* Ensure due date input text is visible and calendar icon is inverted for dark bg */
+#due-date-input,
+input[type="datetime-local"] {
+    color: #FFFFFF !important;
+    background-color: transparent !important;
+    border: 1px solid #444 !important;
+}
+
+/* Make the calendar/picker icon visible on dark backgrounds (WebKit/Blink) */
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+    filter: invert(1) brightness(2) saturate(1.2);
+    -webkit-filter: invert(1) brightness(2) saturate(1.2);
+    transform: scale(1.2);
+    opacity: 1;
+}
+
+/* For Firefox, ensure the accent color is visible when applicable */
+input[type="datetime-local"]::-moz-focus-inner {
+    color: #FFFFFF;
+}
+
+/* Filters - visible active state */
+.filter-btn {
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+.active-filter-btn {
+    background-color: #111 !important;
+    color: #FFFFFF !important;
+    border-color: #FFFFFF !important;
+}
+
+/* improve focus outlines for keyboard users */
+:focus {
+    outline: 2px solid #00CC00 !important;
+    outline-offset: 2px !important;
+}
+
+.due-date {
+    color: #AAAAAA !important;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+/* ensure the small due-date text wraps nicely on narrow screens */
+@media (max-width: 640px) {
+    .due-date {
+        font-size: 12px;
+    }
+}
